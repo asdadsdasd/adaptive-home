@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моделирование умного дома</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v12H4z' fill='%232563eb'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="/webjars/chart.js/4.6.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z"/></svg>
+    <div>
+      <h1>Адаптивное управление умным домом</h1>
+      <p>Комплекс имитационного моделирования: сравнение предлагаемого метода с существующими</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="run" role="tab">Эксперимент</button>
+    <button class="tab" data-view="history" role="tab">История</button>
+  </nav>
+</header>
+
+<main id="view-run" class="layout">
+  <aside class="panel setup">
+    <h2>Сценарий</h2>
+    <label class="field">
+      <span>Пресет</span>
+      <select id="preset"></select>
+    </label>
+    <div id="preset-info" class="preset-info"></div>
+
+    <div class="grid3">
+      <label class="field"><span>Сутки</span><input id="days" type="number" min="1" max="365"></label>
+      <label class="field"><span>Зерно</span><input id="seed" type="number" min="0"></label>
+      <label class="field"><span>Повторений</span><input id="repeats" type="number" min="1" max="100" value="1"></label>
+    </div>
+    <p id="repeats-hint" class="hint"></p>
+
+    <h3>Стратегии</h3>
+    <div id="strategy-list" class="checks"></div>
+
+    <div class="actions">
+      <button id="start" class="primary">Запустить</button>
+      <button id="cancel" class="ghost" hidden>Остановить</button>
+    </div>
+    <div id="error" class="error" hidden></div>
+
+    <div id="progress" class="progress" hidden>
+      <div class="progress-head"><span id="progress-msg"></span><span id="progress-pct"></span></div>
+      <div class="bar"><div id="progress-bar"></div></div>
+      <div id="progress-strategies" class="progress-list"></div>
+    </div>
+  </aside>
+
+  <section id="results" class="results">
+    <div class="empty" id="empty">
+      <h2>Результатов пока нет</h2>
+      <p>Выберите пресет и запустите эксперимент. При числе повторений больше 1 выполняется серия
+        с разными зёрнами генератора и проверкой значимости различий.</p>
+    </div>
+    <div id="single" hidden></div>
+    <div id="series" hidden></div>
+  </section>
+</main>
+
+<main id="view-history" class="history" hidden>
+  <section class="panel">
+    <h2>Серии повторений</h2>
+    <table class="data"><thead><tr><th>Серия</th><th>Сценарий</th><th class="num">Повторений</th>
+      <th class="num">Сутки</th><th class="num">Время, с</th></tr></thead><tbody id="series-history"></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>Одиночные эксперименты</h2>
+    <table class="data"><thead><tr><th>Эксперимент</th><th>Сценарий</th><th>Завершён</th>
+      <th class="num">Экономия метода, %</th><th class="num">Вмеш./сут метода</th></tr></thead>
+      <tbody id="run-history"></tbody></table>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

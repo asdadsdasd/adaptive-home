@@ -1,0 +1,8 @@
+ru\vstu\adaptivehome\control\ThermalIdentifierTest.class
+ru\vstu\adaptivehome\control\ShieldTest.class
+ru\vstu\adaptivehome\experiment\ExperimentSeriesTest.class
+ru\vstu\adaptivehome\sim\HomeSimulatorTest.class
+ru\vstu\adaptivehome\experiment\StatsTest.class
+ru\vstu\adaptivehome\web\ApiControllerTest.class
+ru\vstu\adaptivehome\control\PreferenceModelTest.class
+ru\vstu\adaptivehome\experiment\ShieldedMpcTest.class

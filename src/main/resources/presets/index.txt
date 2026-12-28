@@ -1,0 +1,8 @@
+01-winter-base.json
+02-winter-remote-work.json
+03-winter-preference-shift.json
+04-peak-load-tariff.json
+05-summer-cooling.json
+06-vacation.json
+07-ablation.json
+08-poor-insulation.json
